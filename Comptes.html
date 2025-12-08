@@ -10,25 +10,43 @@
   <header class="site-header">
     <div class="container header-row">
       <div class="brand">Banque Démo</div>
-      <button id="menu-toggle" class="menu-toggle" aria-label="Ouvrir le menu">☰</button>
+
+      <div class="search-wrap">
+        <input type="search" id="site-search" placeholder="Rechercher (compte, transaction...)" aria-label="Recherche">
+      </div>
+
       <nav class="main-nav" id="main-nav">
         <ul>
           <li><a href="Comptes.html" class="nav-link">Comptes</a></li>
-          <li><a href="#cartes" class="nav-link">Cartes</a></li>
+          <li class="has-sub"><a href="#cartes" class="nav-link">Cartes ▾</a>
+            <ul class="sub">
+              <li><a href="#cartes-visa">Visa</a></li>
+              <li><a href="#cartes-mc">Mastercard</a></li>
+              <li><a href="#gestion-cartes">Gérer les cartes</a></li>
+            </ul>
+          </li>
           <li class="has-dropdown">
             <a href="#virements" class="nav-link">Virements ▾</a>
             <ul class="dropdown">
               <li><a href="#virements-internes">Internes</a></li>
               <li><a href="#virements-externes">Externes</a></li>
-              <li><a href="#planifies">Virements planifiés</a></li>
+              <li><a href="#planifies">Planifiés</a></li>
             </ul>
           </li>
+          <li><a href="#documents" class="nav-link">Documents</a></li>
           <li><a href="#messages" class="nav-link">Messages <span class="msg-count" id="msg-count">2</span></a></li>
-          <li><a href="#profil" class="nav-link">Profil</a></li>
         </ul>
       </nav>
+
       <div class="header-actions">
-        <button class="btn secondary">Aide</button>
+        <button class="btn small" id="quick-actions-btn">Actions ▾</button>
+        <div class="quick-actions hidden" id="quick-actions">
+          <button class="qa">Nouveau virement</button>
+          <button class="qa">Payer</button>
+          <button class="qa">Demander chéquier</button>
+        </div>
+
+        <button class="icon-btn" id="notif-btn" aria-label="Notifications">🔔<span class="notif-count" id="notif-count">3</span></button>
         <div class="profile" id="profile-btn" aria-haspopup="true" aria-expanded="false">B</div>
         <div class="profile-menu hidden" id="profile-menu">
           <a href="#profil">Mon profil</a>
