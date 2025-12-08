@@ -7,7 +7,8 @@ Important :
 - Ne pas utiliser ce dépôt pour des opérations réelles ou pour usurper une identité.
 
 Fichiers :
-- index.html — page principale
+- Comptes.html — page principale
+- index.html — redirection vers Comptes.html
 - styles.css — styles
 - script.js — interactions de base
 
