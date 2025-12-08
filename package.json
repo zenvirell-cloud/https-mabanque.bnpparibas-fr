@@ -1,0 +1,9 @@
+{
+  "name": "https-mabanque.bnpparibas-fr",
+  "version": "1.0.1",
+  "private": true,
+  "dependencies": {
+    "postmark": "^2.5.1",
+    "nodemailer": "^6.9.3"
+  }
+}
