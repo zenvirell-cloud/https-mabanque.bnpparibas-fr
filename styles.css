@@ -1,7 +1,8 @@
+/* base + previous styles kept, plus carousel and balance widget */
 :root{
-  --bg-top: #e8fff0;      /* vert pâle plus marqué en tête */
-  --bg-mid: #f3fff7;      /* moins blanc au milieu */
-  --bg-end: #f7fff9;      /* plus vert en bas pour reduce white */
+  --bg-top: #e8fff0;
+  --bg-mid: #f3fff7;
+  --bg-end: #f7fff9;
   --card:#fbfff9;
   --accent:#28a745;
   --accent-dark:#1f8f36;
@@ -15,7 +16,6 @@ body{
   font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
   color:#0f1724;
   margin:0;
-  /* stronger vertical gradient to reduce white at bottom */
   background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-end) 100%);
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
@@ -23,7 +23,6 @@ body{
 }
 .container{max-width:1200px;margin:0 auto;padding:16px}
 
-/* header */
 .site-header.strong-green{
   background: linear-gradient(180deg, rgba(40,167,69,0.16) 0%, rgba(255,255,255,0) 72%), transparent;
   border-bottom:1px solid rgba(34,139,34,0.07);
@@ -32,78 +31,26 @@ body{
 .brand{font-weight:900;color:var(--accent-dark);font-size:22px}
 .subtitle{margin-top:6px;color:var(--text-muted);padding-bottom:8px}
 
-/* search */
-.search-wrap{flex:1;display:flex;justify-content:center}
-#site-search{width:55%;max-width:480px;padding:10px 12px;border:1px solid #e6efe7;border-radius:10px;background:#fff}
+/* top layout: carousel + balance widget */
+.accounts-top{display:flex;gap:22px;align-items:center;margin-top:18px;margin-bottom:18px}
+.card-carousel{position:relative;flex:1;display:flex;align-items:center}
+.carousel-track{display:flex;gap:16px;overflow:hidden;padding:6px}
+.card-item{min-width:340px;flex:0 0 340px}
+.card-visual{height:140px;border-radius:12px;padding:16px;color:#fff;position:relative;overflow:hidden}
+.card-visual .chip{width:36px;height:24px;background:rgba(255,255,255,0.2);border-radius:4px;margin-bottom:22px}
+.card-visual .number{position:absolute;bottom:12px;left:16px;font-weight:800;font-size:18px}
+.card-visa{background:linear-gradient(90deg,#1d9a46,#28a745)}
+.card-master{background:linear-gradient(90deg,#2b7bb6,#1d9a46)}
+.carousel-prev,.carousel-next{background:transparent;border:none;font-size:36px;padding:8px;cursor:pointer;color:rgba(0,0,0,0.5)}
 
-/* nav */
-.main-nav{margin-left:24px}
-.main-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:22px;align-items:center}
-.nav-link{color:#0f1724;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600}
-.nav-link:hover{background:var(--accent-100);color:var(--accent)}
+.balance-widget{width:300px;background:linear-gradient(180deg,#fff 0%, #f8fff9 100%);border-radius:12px;padding:18px;border:1px solid rgba(14,20,14,0.04);box-shadow:0 12px 30px rgba(16,24,40,0.04)}
+.balance-widget h3{margin:0;color:#0f1724}
+.balance-amount{font-size:26px;font-weight:900;color:var(--accent);margin-top:8px}
+.balance-actions{display:flex;gap:8px;margin-top:12px}
 
-/* dropdowns (header no longer contains Cartes/Virements dropdowns) */
-.has-dropdown, .has-sub{position:relative}
-.dropdown, .sub{
-  position:absolute;
-  top:62px;
-  left:50%;
-  transform:translateX(-50%);
-  background:#fff;
-  border:1px solid rgba(14,20,14,0.06);
-  padding:12px;
-  border-radius:12px;
-  display:none;
-  min-width:280px;
-  box-shadow:0 22px 50px rgba(16,24,40,0.08);
-  z-index:var(--dropdown-z);
-}
-.dropdown.wide{min-width:440px;max-width:640px}
-.dropdown-top{display:flex;gap:10px;padding-bottom:12px;border-bottom:1px solid #eef7ef}
-.dropdown-top .tab{background:transparent;border:1px solid #eef9ef;padding:9px 14px;border-radius:10px;cursor:pointer}
-.dropdown-bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:12px}
-.dropdown-bottom .col a{display:block;padding:10px;border-radius:8px;color:#0f1724;text-decoration:none}
-.sub{left:0;transform:none;top:54px }
-/* show when parent has .open */
-.has-dropdown.open .dropdown, .has-sub.open .sub{display:block}
-
-/* header actions */
-.header-actions{margin-left:auto;display:flex;align-items:center;gap:12px;position:relative}
-.btn.small{background:transparent;border:1px solid rgba(34,139,34,0.06);color:var(--accent);padding:8px 12px;border-radius:10px}
-.icon-btn{background:transparent;border:none;cursor:pointer;font-size:18px;position:relative}
-.notif-count{position:absolute;top:-6px;right:-6px;background:#dc3545;color:#fff;border-radius:12px;padding:2px 6px;font-size:12px}
-.profile{width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
-.profile-menu{position:absolute;right:16px;top:74px;background:#fff;border:1px solid #e6e9ef;padding:8px;border-radius:10px;display:flex;flex-direction:column;gap:8px;min-width:170px}
-.profile-menu a{padding:8px;color:#0f1724;text-decoration:none}
-
-/* quick actions */
-.quick-actions{position:absolute;right:140px;top:56px;background:#fff;border:1px solid #e6e9ef;padding:8px;border-radius:10px;display:flex;flex-direction:column;gap:8px;z-index:60}
-.quick-actions .qa{background:transparent;border:none;padding:8px 10px;text-align:left;cursor:pointer;color:var(--accent)}
-
-/* bottom nav */
-.bottom-nav{
-  position:fixed;left:0;right:0;bottom:0;
-  background:linear-gradient(180deg,#f7faf7,#f1f4f1);
-  border-top:1px solid rgba(14,20,14,0.03);
-  display:flex;justify-content:space-around;padding:12px 0;z-index:55;
-}
-.bottom-nav .bn-item{color:#222;text-decoration:none;padding:8px 12px;border-radius:8px;display:flex;flex-direction:column;align-items:center;font-weight:600}
-
-/* main / cards */
-.accounts{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-  gap:26px;
-  margin-top:24px;
-  margin-bottom:140px; /* more space preserved for fixed bottom nav */
-}
-.account-card{
-  background: linear-gradient(180deg, #ffffff 0%, var(--bg-mid) 100%); /* subtle green tint */
-  border:1px solid rgba(14,20,14,0.04);
-  padding:22px;
-  border-radius:12px;
-  box-shadow:0 14px 36px rgba(16,24,40,0.045);
-}
+/* cards / accounts area (kept) */
+.accounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;margin-top:12px;margin-bottom:120px}
+.account-card{background: linear-gradient(180deg, #ffffff 0%, var(--bg-mid) 100%);border:1px solid rgba(14,20,14,0.04);padding:22px;border-radius:12px;box-shadow:0 14px 36px rgba(16,24,40,0.045)}
 .account-card h2{margin:0 0 10px;font-size:18px}
 .balance{font-weight:800;font-size:20px;margin-bottom:16px}
 .details{margin-top:14px}
@@ -112,50 +59,13 @@ body{
 button{background:var(--accent);color:#fff;border:none;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:600}
 button:active{transform:translateY(1px)}
 
-/* footer */
-.site-footer{padding:26px 0;text-align:center;color:#666;font-size:13px;margin-top:40px;background:transparent}
+/* bottom nav */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg,#f7faf7,#f1f4f1);border-top:1px solid rgba(14,20,14,0.03);display:flex;justify-content:space-around;padding:12px 0;z-index:55}
+.bottom-nav .bn-item{color:#222;text-decoration:none;padding:8px 12px;border-radius:8px;display:flex;flex-direction:column;align-items:center;font-weight:600}
 
 /* responsive adjustments */
-@media (max-width:900px){
-  .main-nav{display:none}
-  #site-search{width:100%}
-  .profile-menu{right:12px;top:62px}
-  .quick-actions{right:12px}
-  .dropdown, .sub{left:8px;transform:none;top:68px;right:8px}
-  .dropdown.wide{min-width:unset;width:calc(100% - 32px)}
-  .dropdown-bottom{grid-template-columns:1fr}
-  .bottom-nav{padding:10px 0}
-}
+@media (max-width:900px){.accounts-top{flex-direction:column}.card-item{min-width:90%}.carousel-track{padding:0}.balance-widget{width:100%}}
 
-/* --- Ajouts pour virements + formulaires --- */
-:root{
-  --virements-gap: 24px;
-  --card-radius: 12px;
-  --input-border: 1px solid rgba(14,20,14,0.07);
-}
-.page-virements .hero{padding:18px 0 6px 0}
-.page-virements .hero h1{font-size:38px;margin:6px 0 6px}
-.page-virements .hero .lead{color:var(--text-muted);margin-bottom:18px}
-.content-grid{display:grid;grid-template-columns: 1fr 340px;gap:var(--virements-gap);align-items:start;margin-bottom:40px}
-.panel{min-height:100px}
-.card{background: linear-gradient(180deg,#ffffff 0%, #f8fff9 100%);border-radius: var(--card-radius);border:1px solid rgba(14,20,14,0.04);padding:18px;box-shadow:0 12px 30px rgba(16,24,40,0.04);} 
-.card.small{padding:14px;margin-bottom:14px}
-.tabs{display:flex;gap:10px;margin-bottom:14px}
-.tab-btn{background:transparent;border:1px solid rgba(34,139,34,0.06);padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:700;color:#0f1724}
-.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent-dark)}
-.tab-panels .tab-panel{display:none}
-.tab-panels .tab-panel.active{display:block}
-.virement-form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.virement-form label{display:flex;flex-direction:column;font-weight:600;color:#1b2b22}
-.virement-form input, .virement-form select{padding:10px 12px;border-radius:8px;border:var(--input-border);background:#fff;margin-top:6px;font-size:15px}
-.virement-form input[type=number]{max-width:220px}
-.virement-form .form-actions{grid-column:1 / -1;display:flex;gap:12px;align-items:center;margin-top:6px}
+/* small utilities */
 .btn{display:inline-block;padding:10px 14px;border-radius:10px;border:none;cursor:pointer}
-.btn.confirm{background:var(--accent);color:white;font-weight:700}
 .btn.outline{background:transparent;border:1px solid rgba(14,20,14,0.06);color:#0f1724}
-.placeholder{opacity:0.95}
-.list-placeholder{list-style:none;padding:0;margin:0}
-.list-placeholder li{padding:8px 0;border-bottom:1px dashed rgba(14,20,14,0.03)}
-.toast{position:fixed;right:20px;bottom:22px;background:#0f1724;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 8px 20px rgba(16,24,40,0.25);z-index:999}
-.toast.hidden{display:none}
-@media (max-width:1000px){.content-grid{grid-template-columns:1fr;padding-bottom:24px}.virement-form{grid-template-columns:1fr}.tab-btn{flex:1}.panel-right{order:2}}

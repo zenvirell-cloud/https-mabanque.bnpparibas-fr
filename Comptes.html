@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Banque Démo — Comptes</title>
-  <link rel="stylesheet" href="styles.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <header class="site-header strong-green">
@@ -47,6 +47,48 @@
   </header>
 
   <main class="container">
+
+    <!-- Top area: carousel of cards + balance widget -->
+    <section class="accounts-top">
+      <div class="card-carousel" aria-label="Cartes">
+        <button class="carousel-prev" aria-label="Précédent">‹</button>
+        <div class="carousel-track">
+          <article class="card-item" data-account="Compte courant">
+            <div class="card-visual card-visa" aria-hidden="true">
+              <div class="chip"></div>
+              <div class="number">**** 7878</div>
+            </div>
+          </article>
+
+          <article class="card-item" data-account="Livret A">
+            <div class="card-visual card-master" aria-hidden="true">
+              <div class="chip"></div>
+              <div class="number">**** 8967</div>
+            </div>
+          </article>
+
+          <article class="card-item" data-account="CB Visa">
+            <div class="card-visual card-visa" aria-hidden="true">
+              <div class="chip"></div>
+              <div class="number">**** 4321</div>
+            </div>
+          </article>
+        </div>
+        <button class="carousel-next" aria-label="Suivant">›</button>
+      </div>
+
+      <aside class="balance-widget" aria-live="polite">
+        <h3>Solde</h3>
+        <div class="balance-amount">€ <span class="amount">2 345,67</span></div>
+        <div class="account-id">N° **** 7878</div>
+        <div class="balance-actions">
+          <a class="btn outline" href="virements.html">Faire un virement</a>
+          <a class="btn" href="#">Voir les opérations</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- accounts cards area -->
     <section class="accounts">
       <article class="account-card">
         <h2>Compte courant</h2>
@@ -93,6 +135,6 @@
     <div class="container">Site pédagogique — Données factices. Ne pas utiliser pour des actions réelles.</div>
   </footer>
 
-  <script src="script.js?v=1"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
