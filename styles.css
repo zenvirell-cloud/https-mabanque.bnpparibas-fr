@@ -126,3 +126,36 @@ button:active{transform:translateY(1px)}
   .dropdown-bottom{grid-template-columns:1fr}
   .bottom-nav{padding:10px 0}
 }
+
+/* --- Ajouts pour virements + formulaires --- */
+:root{
+  --virements-gap: 24px;
+  --card-radius: 12px;
+  --input-border: 1px solid rgba(14,20,14,0.07);
+}
+.page-virements .hero{padding:18px 0 6px 0}
+.page-virements .hero h1{font-size:38px;margin:6px 0 6px}
+.page-virements .hero .lead{color:var(--text-muted);margin-bottom:18px}
+.content-grid{display:grid;grid-template-columns: 1fr 340px;gap:var(--virements-gap);align-items:start;margin-bottom:40px}
+.panel{min-height:100px}
+.card{background: linear-gradient(180deg,#ffffff 0%, #f8fff9 100%);border-radius: var(--card-radius);border:1px solid rgba(14,20,14,0.04);padding:18px;box-shadow:0 12px 30px rgba(16,24,40,0.04);} 
+.card.small{padding:14px;margin-bottom:14px}
+.tabs{display:flex;gap:10px;margin-bottom:14px}
+.tab-btn{background:transparent;border:1px solid rgba(34,139,34,0.06);padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:700;color:#0f1724}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent-dark)}
+.tab-panels .tab-panel{display:none}
+.tab-panels .tab-panel.active{display:block}
+.virement-form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.virement-form label{display:flex;flex-direction:column;font-weight:600;color:#1b2b22}
+.virement-form input, .virement-form select{padding:10px 12px;border-radius:8px;border:var(--input-border);background:#fff;margin-top:6px;font-size:15px}
+.virement-form input[type=number]{max-width:220px}
+.virement-form .form-actions{grid-column:1 / -1;display:flex;gap:12px;align-items:center;margin-top:6px}
+.btn{display:inline-block;padding:10px 14px;border-radius:10px;border:none;cursor:pointer}
+.btn.confirm{background:var(--accent);color:white;font-weight:700}
+.btn.outline{background:transparent;border:1px solid rgba(14,20,14,0.06);color:#0f1724}
+.placeholder{opacity:0.95}
+.list-placeholder{list-style:none;padding:0;margin:0}
+.list-placeholder li{padding:8px 0;border-bottom:1px dashed rgba(14,20,14,0.03)}
+.toast{position:fixed;right:20px;bottom:22px;background:#0f1724;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 8px 20px rgba(16,24,40,0.25);z-index:999}
+.toast.hidden{display:none}
+@media (max-width:1000px){.content-grid{grid-template-columns:1fr;padding-bottom:24px}.virement-form{grid-template-columns:1fr}.tab-btn{flex:1}.panel-right{order:2}}

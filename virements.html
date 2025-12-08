@@ -4,42 +4,144 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Virements — Banque Démo</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=1">
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header strong-green">
     <div class="container header-row">
       <div class="brand">Banque Démo</div>
     </div>
     <div class="subtitle container">Virements — page pédagogique</div>
   </header>
-  <main class="container">
-    <h1>Virements</h1>
-    <section>
-      <h2 id="nouveau">Nouveau virement</h2>
-      <form>
-        <label>Nom et Prénom du bénéficiaire :</label>
-        <input type="text" />
-        <label>Adresse email du bénéficiaire :</label>
-        <input type="email" />
-        <label>Numéro de compte :</label>
-        <input type="text" />
-        <label>Montant du virement :</label>
-        <input type="text" />
-        <label>Motif :</label>
-        <select><option>Ami proche</option></select>
-        <button type="button">Envoyer</button>
-      </form>
-      <h2 id="internes">Virements internes</h2>
-      <p>Simuler un virement entre vos comptes.</p>
-      <h2 id="externes">Virements externes</h2>
-      <p>Simuler un virement vers un bénéficiaire externe.</p>
-      <h2 id="planifies">Virements planifiés</h2>
-      <p>Voir vos virements planifiés (factices).</p>
-    </section>
+
+  <main class="container page-virements">
+    <div class="hero">
+      <h1>Virements</h1>
+      <p class="lead">Effectuez un virement rapidement ou gérez vos bénéficiaires. (Page pédagogique)</p>
+    </div>
+
+    <div class="content-grid">
+      <!-- left: form + tabs -->
+      <section class="panel panel-left">
+        <div class="tabs" role="tablist" aria-label="Types de virements">
+          <button class="tab-btn active" data-tab="tab-nouveau" role="tab" aria-selected="true">Nouveau</button>
+          <button class="tab-btn" data-tab="tab-internes" role="tab" aria-selected="false">Internes</button>
+          <button class="tab-btn" data-tab="tab-externes" role="tab" aria-selected="false">Externes</button>
+          <button class="tab-btn" data-tab="tab-planifies" role="tab" aria-selected="false">Planifiés</button>
+        </div>
+
+        <div class="tab-panels">
+          <div id="tab-nouveau" class="tab-panel active" role="tabpanel">
+            <div class="card">
+              <h2>Nouveau virement</h2>
+              <form id="virement-form" class="virement-form" novalidate>
+                <label>Nom et prénom du bénéficiaire
+                  <input type="text" name="nom" id="nom" placeholder="Ex : Jean Dupont" required>
+                </label>
+
+                <label>Adresse email du bénéficiaire
+                  <input type="email" name="email" id="email" placeholder="exemple@mail.com" required>
+                </label>
+
+                <label>Numéro de compte (IBAN)
+                  <input type="text" name="iban" id="iban" placeholder="FR76 1234 5678 9012 3456 7890 123" required>
+                </label>
+
+                <label>Montant
+                  <input type="number" name="montant" id="montant" placeholder="0.00" step="0.01" min="0.01" required>
+                </label>
+
+                <label>Motif
+                  <select name="motif" id="motif">
+                    <option>Ami proche</option>
+                    <option>Famille</option>
+                    <option>Facture</option>
+                    <option>Autre</option>
+                  </select>
+                </label>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn confirm">Envoyer</button>
+                  <button type="button" class="btn outline" id="clear-btn">Effacer</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div id="tab-internes" class="tab-panel" role="tabpanel">
+            <div class="card">
+              <h2>Virements internes</h2>
+              <p>Simulez un virement entre vos comptes (démo).</p>
+              <div class="placeholder">
+                <label>Compte source
+                  <select><option>Compte courant — € 2 345,67</option><option>Livret A — € 8 742,12</option></select>
+                </label>
+                <label>Compte destination
+                  <select><option>Livret A — € 8 742,12</option><option>Compte courant — € 2 345,67</option></select>
+                </label>
+                <label>Montant <input type="number" step="0.01"></label>
+                <div class="form-actions">
+                  <button class="btn confirm">Transférer</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-externes" class="tab-panel" role="tabpanel">
+            <div class="card">
+              <h2>Virements externes</h2>
+              <p>Effectuez un virement vers un bénéficiaire externe (formulaire réduit).</p>
+              <div class="placeholder">
+                <label>IBAN bénéficiaire <input type="text"></label>
+                <label>Montant <input type="number" step="0.01"></label>
+                <div class="form-actions">
+                  <button class="btn confirm">Continuer</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-planifies" class="tab-panel" role="tabpanel">
+            <div class="card">
+              <h2>Virements planifiés</h2>
+              <p>Liste de vos virements planifiés (données factices).</p>
+              <ul class="list-placeholder">
+                <li>10/01/2026 — Loyer — € 600,00 — Mensuel</li>
+                <li>20/12/2025 — Transfert épargne — € 200,00 — Mensuel</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- right: info / beneficiaires -->
+      <aside class="panel panel-right">
+        <div class="card small">
+          <h3>Bénéficiaires récents</h3>
+          <ul class="recent-list">
+            <li>Marie L. — FR12...1234</li>
+            <li>Société X — FR56...5678</li>
+            <li>Paul D. — FR90...9012</li>
+          </ul>
+        </div>
+
+        <div class="card small">
+          <h3>Rappels</h3>
+          <ul>
+            <li>Vérifie toujours l'IBAN avant d'envoyer</li>
+            <li>Les virements externes peuvent prendre 1-2 jours</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
   </main>
+
   <footer class="site-footer">
     <div class="container">Site pédagogique — Données factices.</div>
   </footer>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=1"></script>
 </body>
 </html>
