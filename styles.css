@@ -1,0 +1,18 @@
+/* styles.css - simple responsive styling for the demo */
+:root{--bg:#f6f8fb;--card:#ffffff;--accent:#0b5ed7}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; background:var(--bg); color:#111; margin:0}
+.container{max-width:960px;margin:0 auto;padding:20px}
+.site-header{background:linear-gradient(90deg,#eef4ff,#ffffff);padding:20px 0;border-bottom:1px solid #e6ecf6}
+.site-header h1{margin:0;font-size:20px}
+.subtitle{margin:4px 0 0;color:#556}
+.accounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
+.account-card{background:var(--card);border:1px solid #e6e9ef;padding:16px;border-radius:8px;box-shadow:0 1px 2px rgba(16,24,40,0.03)}
+.account-card h2{margin:0 0 8px;font-size:16px}
+.balance{font-weight:700;font-size:18px;margin-bottom:12px}
+.details{margin-top:12px}
+.hidden{display:none}
+.actions{display:flex;gap:8px;margin-top:20px}
+button{background:var(--accent);color:#fff;border:none;padding:10px 12px;border-radius:6px;cursor:pointer}
+button:active{transform:translateY(1px)}
+.site-footer{padding:16px 0;text-align:center;color:#666;font-size:13px;margin-top:30px}

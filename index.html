@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Banque Démo — Comptes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Banque Démo</h1>
+      <p class="subtitle">Espace client — Vue des comptes (version pédagogique)</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="accounts">
+      <article class="account-card">
+        <h2>Compte courant</h2>
+        <div class="balance">€ 2 345,67</div>
+        <button class="details-btn">Voir les opérations</button>
+        <div class="details hidden">
+          <ul>
+            <li>04/12/2025 — Paiement Café — € -4,50</li>
+            <li>02/12/2025 — Salaire — € +2 000,00</li>
+            <li>01/12/2025 — Virement Reçu — € +350,00</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="account-card">
+        <h2>Livret A</h2>
+        <div class="balance">€ 8 742,12</div>
+        <button class="details-btn">Voir les opérations</button>
+        <div class="details hidden">
+          <ul>
+            <li>30/11/2025 — Intérêts — € +5,12</li>
+            <li>15/11/2025 — Versement — € +500,00</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="actions">
+      <button id="refresh">Actualiser</button>
+      <button id="export">Exporter (CSV)</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Site pédagogique — Données factices. Ne pas utiliser pour des actions réelles.</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
