@@ -5,6 +5,50 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Virements — Banque Démo</title>
   <link rel="stylesheet" href="styles.css?v=1">
+  <style>
+    /* Overrides légers pour rendre le formulaire plus lisible et organisé */
+    .page-virements { padding: 2rem 1rem; }
+    .tabs { margin: 1rem 0 1.5rem; display:flex; gap:.5rem; flex-wrap:wrap; }
+    .tab-btn { background:#198754; color:#fff; border:0; padding:.6rem .9rem; border-radius:8px; cursor:pointer; }
+    .tab-btn.active { box-shadow: 0 2px 0 rgba(0,0,0,.06); }
+
+    .content-grid { display:flex; gap:1.5rem; align-items:flex-start; }
+    .panel-left { flex:1; }
+    .panel-right { width:320px; }
+
+    .card { background:#fff; padding:1.2rem; border-radius:8px; box-shadow:0 1px 0 rgba(0,0,0,.03); margin-bottom:1rem; }
+
+    /* Form layout: vertical and lisible */
+    .virement-form label { display:block; margin-bottom:.6rem; font-weight:600; color:#0f1724; }
+    .virement-form input[type="text"],
+    .virement-form input[type="email"],
+    .virement-form input[type="number"],
+    .virement-form select {
+      width:100%;
+      padding:.6rem .7rem;
+      margin-top:.25rem;
+      border:1px solid #d1d5db;
+      border-radius:6px;
+      box-sizing:border-box;
+      background:#fff;
+    }
+
+    .virement-row { display:grid; grid-template-columns: 1fr 1fr; gap: .75rem; align-items:end; }
+    .virement-row.full { grid-column: 1 / -1; grid-template-columns: 1fr; }
+
+    .form-actions { display:flex; gap:.6rem; margin-top:1rem; }
+    .btn.confirm { background:#16a34a; color:#fff; border:0; padding:.6rem 1rem; border-radius:8px; cursor:pointer; }
+    .btn.outline { background:transparent; border:1px solid #d1d5db; padding:.6rem 1rem; border-radius:8px; cursor:pointer; }
+
+    h2.section-title { margin-top:0; font-size:1.4rem; color:#0f1724; }
+
+    /* Responsive */
+    @media (max-width:800px) {
+      .content-grid { flex-direction:column; }
+      .panel-right { width:100%; }
+      .virement-row { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header strong-green">
@@ -20,97 +64,96 @@
       <p class="lead">Effectuez un virement rapidement ou gérez vos bénéficiaires. (Page pédagogique)</p>
     </div>
 
+    <div class="tabs" role="tablist" aria-label="Types de virements">
+      <button class="tab-btn active" data-tab="tab-nouveau" role="tab" aria-selected="true">Nouveau</button>
+      <button class="tab-btn" data-tab="tab-internes" role="tab" aria-selected="false">Internes</button>
+      <button class="tab-btn" data-tab="tab-externes" role="tab" aria-selected="false">Externes</button>
+      <button class="tab-btn" data-tab="tab-planifies" role="tab" aria-selected="false">Planifiés</button>
+    </div>
+
     <div class="content-grid">
       <!-- left: form + tabs -->
       <section class="panel panel-left">
-        <div class="tabs" role="tablist" aria-label="Types de virements">
-          <button class="tab-btn active" data-tab="tab-nouveau" role="tab" aria-selected="true">Nouveau</button>
-          <button class="tab-btn" data-tab="tab-internes" role="tab" aria-selected="false">Internes</button>
-          <button class="tab-btn" data-tab="tab-externes" role="tab" aria-selected="false">Externes</button>
-          <button class="tab-btn" data-tab="tab-planifies" role="tab" aria-selected="false">Planifiés</button>
+        <div id="tab-nouveau" class="card tab-panel active" role="tabpanel">
+          <h2 class="section-title">Nouveau virement</h2>
+          <form id="virement-form" class="virement-form" novalidate>
+            <div class="virement-row">
+              <label>
+                Nom et prénom du bénéficiaire
+                <input type="text" name="nom" id="nom" placeholder="Ex : Jean Dupont" required>
+              </label>
+              <label>
+                Adresse email du bénéficiaire
+                <input type="email" name="email" id="email" placeholder="exemple@mail.com" required>
+              </label>
+            </div>
+
+            <div class="virement-row">
+              <label>
+                Numéro de compte (IBAN)
+                <input type="text" name="iban" id="iban" placeholder="FR76 1234 5678 9012 3456 7890 123" required>
+              </label>
+              <label>
+                Montant
+                <input type="number" name="montant" id="montant" placeholder="0.00" step="0.01" min="0.01" required>
+              </label>
+            </div>
+
+            <div class="virement-row full">
+              <label>
+                Motif
+                <select name="motif" id="motif">
+                  <option>Ami proche</option>
+                  <option>Famille</option>
+                  <option>Facture</option>
+                  <option>Autre</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn confirm">Envoyer</button>
+              <button type="button" class="btn outline" id="clear-btn">Effacer</button>
+            </div>
+          </form>
         </div>
 
-        <div class="tab-panels">
-          <div id="tab-nouveau" class="tab-panel active" role="tabpanel">
-            <div class="card">
-              <h2>Nouveau virement</h2>
-              <form id="virement-form" class="virement-form" novalidate>
-                <label>Nom et prénom du bénéficiaire
-                  <input type="text" name="nom" id="nom" placeholder="Ex : Jean Dupont" required>
-                </label>
-
-                <label>Adresse email du bénéficiaire
-                  <input type="email" name="email" id="email" placeholder="exemple@mail.com" required>
-                </label>
-
-                <label>Numéro de compte (IBAN)
-                  <input type="text" name="iban" id="iban" placeholder="FR76 1234 5678 9012 3456 7890 123" required>
-                </label>
-
-                <label>Montant
-                  <input type="number" name="montant" id="montant" placeholder="0.00" step="0.01" min="0.01" required>
-                </label>
-
-                <label>Motif
-                  <select name="motif" id="motif">
-                    <option>Ami proche</option>
-                    <option>Famille</option>
-                    <option>Facture</option>
-                    <option>Autre</option>
-                  </select>
-                </label>
-
-                <div class="form-actions">
-                  <button type="submit" class="btn confirm">Envoyer</button>
-                  <button type="button" class="btn outline" id="clear-btn">Effacer</button>
-                </div>
-              </form>
+        <div id="tab-internes" class="card tab-panel" role="tabpanel" hidden>
+          <h2 class="section-title">Virements internes</h2>
+          <p>Simulez un virement entre vos comptes (démo).</p>
+          <div>
+            <label>Compte source
+              <select><option>Compte courant — € 2 345,67</option><option>Livret A — € 8 742,12</option></select>
+            </label>
+            <label>Compte destination
+              <select><option>Livret A — € 8 742,12</option><option>Compte courant — € 2 345,67</option></select>
+            </label>
+            <label>Montant <input type="number" step="0.01"></label>
+            <div class="form-actions" style="margin-top:.6rem">
+              <button class="btn confirm">Transférer</button>
             </div>
           </div>
+        </div>
 
-          <div id="tab-internes" class="tab-panel" role="tabpanel">
-            <div class="card">
-              <h2>Virements internes</h2>
-              <p>Simulez un virement entre vos comptes (démo).</p>
-              <div class="placeholder">
-                <label>Compte source
-                  <select><option>Compte courant — € 2 345,67</option><option>Livret A — € 8 742,12</option></select>
-                </label>
-                <label>Compte destination
-                  <select><option>Livret A — € 8 742,12</option><option>Compte courant — € 2 345,67</option></select>
-                </label>
-                <label>Montant <input type="number" step="0.01"></label>
-                <div class="form-actions">
-                  <button class="btn confirm">Transférer</button>
-                </div>
-              </div>
+        <div id="tab-externes" class="card tab-panel" role="tabpanel" hidden>
+          <h2 class="section-title">Virements externes</h2>
+          <p>Effectuez un virement vers un bénéficiaire externe (formulaire réduit).</p>
+          <div>
+            <label>IBAN bénéficiaire <input type="text"></label>
+            <label>Montant <input type="number" step="0.01"></label>
+            <div class="form-actions">
+              <button class="btn confirm">Continuer</button>
             </div>
           </div>
+        </div>
 
-          <div id="tab-externes" class="tab-panel" role="tabpanel">
-            <div class="card">
-              <h2>Virements externes</h2>
-              <p>Effectuez un virement vers un bénéficiaire externe (formulaire réduit).</p>
-              <div class="placeholder">
-                <label>IBAN bénéficiaire <input type="text"></label>
-                <label>Montant <input type="number" step="0.01"></label>
-                <div class="form-actions">
-                  <button class="btn confirm">Continuer</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div id="tab-planifies" class="tab-panel" role="tabpanel">
-            <div class="card">
-              <h2>Virements planifiés</h2>
-              <p>Liste de vos virements planifiés (données factices).</p>
-              <ul class="list-placeholder">
-                <li>10/01/2026 — Loyer — € 600,00 — Mensuel</li>
-                <li>20/12/2025 — Transfert épargne — € 200,00 — Mensuel</li>
-              </ul>
-            </div>
-          </div>
+        <div id="tab-planifies" class="card tab-panel" role="tabpanel" hidden>
+          <h2 class="section-title">Virements planifiés</h2>
+          <p>Liste de vos virements planifiés (données factices).</p>
+          <ul class="list-placeholder">
+            <li>10/01/2026 — Loyer — € 600,00 — Mensuel</li>
+            <li>20/12/2025 — Transfert épargne — € 200,00 — Mensuel</li>
+          </ul>
         </div>
       </section>
 
@@ -144,5 +187,28 @@
 
   <script src="script.js?v=1"></script>
   <script src="scripts/send-virement-client.js?v=1"></script>
+  <script>
+    // Minimal tab behavior and clear button
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+      const panels = Array.from(document.querySelectorAll('.tab-panel'));
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabs.forEach(b=>b.classList.remove('active'));
+          panels.forEach(p=>p.hidden = true);
+          btn.classList.add('active');
+          const target = document.getElementById(btn.dataset.tab);
+          if (target) target.hidden = false;
+        });
+      });
+
+      const clearBtn = document.getElementById('clear-btn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          document.getElementById('virement-form').reset();
+        });
+      }
+    });
+  </script>
 </body>
 </html>
