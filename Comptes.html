@@ -18,21 +18,26 @@
       <nav class="main-nav" id="main-nav">
         <ul>
           <li><a href="Comptes.html" class="nav-link">Comptes</a></li>
-          <li class="has-sub"><a href="#cartes" class="nav-link">Cartes ▾</a>
-            <ul class="sub">
+
+          <li class="has-sub" id="cartes-parent">
+            <button class="nav-link dropdown-toggle" aria-expanded="false" data-target="sub-cartes">Cartes ▾</button>
+            <ul class="sub" id="sub-cartes">
               <li><a href="#cartes-visa">Visa</a></li>
               <li><a href="#cartes-mc">Mastercard</a></li>
               <li><a href="#gestion-cartes">Gérer les cartes</a></li>
             </ul>
           </li>
-          <li class="has-dropdown">
-            <a href="#virements" class="nav-link">Virements ▾</a>
-            <ul class="dropdown">
-              <li><a href="#virements-internes">Internes</a></li>
-              <li><a href="#virements-externes">Externes</a></li>
-              <li><a href="#planifies">Planifiés</a></li>
+
+          <li class="has-dropdown" id="virements-parent">
+            <a href="virements.html" class="nav-link" id="virements-link">Virements ▾</a>
+            <button class="nav-link caret-btn dropdown-toggle" aria-expanded="false" data-target="dropdown-virements">▾</button>
+            <ul class="dropdown" id="dropdown-virements">
+              <li><a href="virements.html#internes">Internes</a></li>
+              <li><a href="virements.html#externes">Externes</a></li>
+              <li><a href="virements.html#planifies">Planifiés</a></li>
             </ul>
           </li>
+
           <li><a href="#documents" class="nav-link">Documents</a></li>
           <li><a href="#messages" class="nav-link">Messages <span class="msg-count" id="msg-count">2</span></a></li>
         </ul>
