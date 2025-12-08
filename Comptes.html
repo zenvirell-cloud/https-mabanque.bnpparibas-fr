@@ -13,13 +13,29 @@
       <button id="menu-toggle" class="menu-toggle" aria-label="Ouvrir le menu">☰</button>
       <nav class="main-nav" id="main-nav">
         <ul>
-          <li><a href="Comptes.html" class="active">Comptes</a></li>
-          <li><a href="#cartes">Cartes</a></li>
-          <li><a href="#virements">Virements</a></li>
-          <li><a href="#messages">Messages</a></li>
-          <li><a href="#profil">Profil</a></li>
+          <li><a href="Comptes.html" class="nav-link">Comptes</a></li>
+          <li><a href="#cartes" class="nav-link">Cartes</a></li>
+          <li class="has-dropdown">
+            <a href="#virements" class="nav-link">Virements ▾</a>
+            <ul class="dropdown">
+              <li><a href="#virements-internes">Internes</a></li>
+              <li><a href="#virements-externes">Externes</a></li>
+              <li><a href="#planifies">Virements planifiés</a></li>
+            </ul>
+          </li>
+          <li><a href="#messages" class="nav-link">Messages <span class="msg-count" id="msg-count">2</span></a></li>
+          <li><a href="#profil" class="nav-link">Profil</a></li>
         </ul>
       </nav>
+      <div class="header-actions">
+        <button class="btn secondary">Aide</button>
+        <div class="profile" id="profile-btn" aria-haspopup="true" aria-expanded="false">B</div>
+        <div class="profile-menu hidden" id="profile-menu">
+          <a href="#profil">Mon profil</a>
+          <a href="#securite">Sécurité</a>
+          <a href="#deconnexion">Se déconnecter</a>
+        </div>
+      </div>
     </div>
     <div class="subtitle container">Espace client — Vue des comptes (version pédagogique)</div>
   </header>
