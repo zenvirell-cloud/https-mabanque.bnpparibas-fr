@@ -6,7 +6,7 @@
   <title>Virements — Banque Démo</title>
   <link rel="stylesheet" href="styles.css?v=1">
   <style>
-    /* Overrides légers pour rendre le formulaire plus lisible et organisé */
+    /* Layout léger pour formulaire */
     .page-virements { padding: 2rem 1rem; }
     .tabs { margin: 1rem 0 1.5rem; display:flex; gap:.5rem; flex-wrap:wrap; }
     .tab-btn { background:#198754; color:#fff; border:0; padding:.6rem .9rem; border-radius:8px; cursor:pointer; }
@@ -18,8 +18,7 @@
 
     .card { background:#fff; padding:1.2rem; border-radius:8px; box-shadow:0 1px 0 rgba(0,0,0,.03); margin-bottom:1rem; }
 
-    /* Form layout: vertical and lisible */
-    .virement-form label { display:block; margin-bottom:.6rem; font-weight:600; color:#0f1724; }
+    .virement-form label { display:block; margin-bottom:.5rem; font-weight:600; color:#0f1724; }
     .virement-form input[type="text"],
     .virement-form input[type="email"],
     .virement-form input[type="number"],
@@ -42,7 +41,6 @@
 
     h2.section-title { margin-top:0; font-size:1.4rem; color:#0f1724; }
 
-    /* Responsive */
     @media (max-width:800px) {
       .content-grid { flex-direction:column; }
       .panel-right { width:100%; }
@@ -72,7 +70,6 @@
     </div>
 
     <div class="content-grid">
-      <!-- left: form + tabs -->
       <section class="panel panel-left">
         <div id="tab-nouveau" class="card tab-panel active" role="tabpanel">
           <h2 class="section-title">Nouveau virement</h2>
@@ -99,7 +96,11 @@
               </label>
             </div>
 
-            <div class="virement-row full">
+            <div class="virement-row">
+              <label>
+                BIC
+                <input type="text" name="bic" id="bic" placeholder="Ex : AGRIFRPP829">
+              </label>
               <label>
                 Motif
                 <select name="motif" id="motif">
@@ -157,7 +158,6 @@
         </div>
       </section>
 
-      <!-- right: info / beneficiaires -->
       <aside class="panel panel-right">
         <div class="card small">
           <h3>Bénéficiaires récents</h3>
@@ -185,8 +185,13 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=1"></script>
-  <script src="scripts/send-virement-client.js?v=1"></script>
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.emailjs.com/sdk/3.2.0/email.min.js"></script>
+  <!-- jsPDF (UMD build) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script src="scripts/send-virement-emailjs.js?v=1"></script>
+
   <script>
     // Minimal tab behavior and clear button
     document.addEventListener('DOMContentLoaded', () => {
