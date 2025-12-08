@@ -22,20 +22,43 @@
           <li class="has-sub" id="cartes-parent">
             <button class="nav-link dropdown-toggle" aria-expanded="false" data-target="sub-cartes">Cartes ▾</button>
             <ul class="sub" id="sub-cartes">
-              <li><a href="#cartes-visa">Visa</a></li>
-              <li><a href="#cartes-mc">Mastercard</a></li>
-              <li><a href="#gestion-cartes">Gérer les cartes</a></li>
+              <li class="sub-section">
+                <strong>Cartes</strong>
+                <ul>
+                  <li><a href="#cartes-visa">Visa</a></li>
+                  <li><a href="#cartes-mc">Mastercard</a></li>
+                </ul>
+              </li>
+              <li class="sub-section">
+                <strong>Gestion</strong>
+                <ul>
+                  <li><a href="#gestion-cartes">Gérer les cartes</a></li>
+                  <li><a href="#historique-cartes">Historique</a></li>
+                </ul>
+              </li>
             </ul>
           </li>
 
           <li class="has-dropdown" id="virements-parent">
-            <a href="virements.html" class="nav-link" id="virements-link">Virements ▾</a>
+            <a href="virements.html" class="nav-link" id="virements-link">Virements</a>
             <button class="nav-link caret-btn dropdown-toggle" aria-expanded="false" data-target="dropdown-virements">▾</button>
-            <ul class="dropdown" id="dropdown-virements">
-              <li><a href="virements.html#internes">Internes</a></li>
-              <li><a href="virements.html#externes">Externes</a></li>
-              <li><a href="virements.html#planifies">Planifiés</a></li>
-            </ul>
+            <div class="dropdown wide" id="dropdown-virements" role="menu" aria-hidden="true">
+              <div class="dropdown-top">
+                <button class="tab" data-tab="internes">Internes</button>
+                <button class="tab" data-tab="externes">Externes</button>
+                <button class="tab" data-tab="planifies">Planifiés</button>
+              </div>
+              <div class="dropdown-bottom">
+                <div class="col">
+                  <a href="virements.html#nouveau">Nouveau virement</a>
+                  <a href="virements.html#mode-rapide">Mode rapide</a>
+                </div>
+                <div class="col">
+                  <a href="virements.html#beneficiaires">Gérer bénéficiaires</a>
+                  <a href="virements.html#historique-virements">Historique</a>
+                </div>
+              </div>
+            </div>
           </li>
 
           <li><a href="#documents" class="nav-link">Documents</a></li>
@@ -96,6 +119,15 @@
       <button id="export">Exporter (CSV)</button>
     </section>
   </main>
+
+  <!-- bottom navigation like in the example -->
+  <nav class="bottom-nav" role="navigation" aria-label="Navigation principale mobile/desktop">
+    <a href="Comptes.html" class="bn-item">Accueil</a>
+    <a href="virements.html" class="bn-item">Virements</a>
+    <a href="#cartes" class="bn-item">Cartes</a>
+    <a href="#contact" class="bn-item">Contact</a>
+    <a href="#autres" class="bn-item">Autres</a>
+  </nav>
 
   <footer class="site-footer">
     <div class="container">Site pédagogique — Données factices. Ne pas utiliser pour des actions réelles.</div>

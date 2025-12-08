@@ -1,65 +1,64 @@
 document.addEventListener('DOMContentLoaded',()=>{
-  // profile dropdown
-  const profileBtn = document.getElementById('profile-btn');
-  const profileMenu = document.getElementById('profile-menu');
-  if(profileBtn && profileMenu){
-    profileBtn.addEventListener('click', (e)=>{
-      e.stopPropagation();
-      profileMenu.classList.toggle('hidden');
-      profileBtn.setAttribute('aria-expanded', !profileMenu.classList.contains('hidden'));
-    });
+
+  // close everything helper
+  function closeAll(){
+    document.querySelectorAll('.has-dropdown.open, .has-sub.open').forEach(el=>el.classList.remove('open'));
+    const qa = document.getElementById('quick-actions'); if(qa) qa.classList.add('hidden');
+    const pm = document.getElementById('profile-menu'); if(pm) pm.classList.add('hidden');
   }
 
-  // quick actions
+  // dropdown toggle for nav: click on .dropdown-toggle only
+  document.querySelectorAll('.dropdown-toggle').forEach(toggle=>{
+    toggle.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const parent = toggle.closest('.has-dropdown, .has-sub');
+      if(!parent) return;
+      const isOpen = parent.classList.toggle('open');
+      // close others
+      document.querySelectorAll('.has-dropdown.open, .has-sub.open').forEach(el=>{
+        if(el !== parent) el.classList.remove('open');
+      });
+      // set aria
+      toggle.setAttribute('aria-expanded', isOpen);
+      // ensure aria-hidden on menus
+      const targetId = toggle.getAttribute('data-target');
+      if(targetId){
+        const menu = document.getElementById(targetId);
+        if(menu) menu.setAttribute('aria-hidden', !isOpen);
+      }
+    });
+  });
+
+  // make sure clicking main link (virements) navigates to virements.html
+  const virementsLink = document.getElementById('virements-link');
+  if(virementsLink){
+    virementsLink.addEventListener('click', ()=>{ /* default navigation occurs */ });
+  }
+
+  // quick actions toggles
   const qaBtn = document.getElementById('quick-actions-btn');
   const qaMenu = document.getElementById('quick-actions');
   if(qaBtn && qaMenu){
-    qaBtn.addEventListener('click', (e)=>{
-      e.stopPropagation();
-      qaMenu.classList.toggle('hidden');
-    });
-    document.addEventListener('click', (e)=>{
-      if(!qaBtn.contains(e.target) && !qaMenu.contains(e.target)){
-        qaMenu.classList.add('hidden');
-      }
-    });
+    qaBtn.addEventListener('click', (e)=>{ e.stopPropagation(); qaMenu.classList.toggle('hidden'); });
   }
 
-  // notifications demo
+  // profile menu
+  const profileBtn = document.getElementById('profile-btn');
+  const profileMenu = document.getElementById('profile-menu');
+  if(profileBtn && profileMenu){
+    profileBtn.addEventListener('click', (e)=>{ e.stopPropagation(); profileMenu.classList.toggle('hidden'); });
+  }
+
+  // notif
   const notifBtn = document.getElementById('notif-btn');
-  const notifCount = document.getElementById('notif-count');
-  if(notifBtn && notifCount){
-    notifBtn.addEventListener('click', (e)=>{ e.stopPropagation(); alert('Notifications (démo) — aucune notification réelle.'); });
-  }
+  if(notifBtn) notifBtn.addEventListener('click', (e)=>{ e.stopPropagation(); alert('Notifications (démo) — aucune notification réelle.'); });
 
-  // dropdown toggles for nav (click to open)
-  function setupDropdownToggle(parentSelector){
-    const parents = document.querySelectorAll(parentSelector);
-    parents.forEach(parent=>{
-      const toggle = parent.querySelector('.dropdown-toggle');
-      const targetId = toggle ? toggle.getAttribute('data-target') : null;
-      const menu = targetId ? document.getElementById(targetId) : parent.querySelector('.dropdown, .sub');
-      if(toggle && menu){
-        toggle.addEventListener('click', (e)=>{
-          e.stopPropagation();
-          const open = parent.classList.toggle('open');
-          toggle.setAttribute('aria-expanded', open);
-        });
-      }
-    });
-  }
-  setupDropdownToggle('.has-dropdown');
-  setupDropdownToggle('.has-sub');
+  // close on outside click
+  document.addEventListener('click', ()=>{ closeAll(); });
 
-  // close dropdowns on outside click
-  document.addEventListener('click', ()=>{
-    document.querySelectorAll('.has-dropdown.open, .has-sub.open').forEach(el=>{
-      el.classList.remove('open');
-      const toggle = el.querySelector('.dropdown-toggle');
-      if(toggle) toggle.setAttribute('aria-expanded', 'false');
-    });
-    const qa = document.getElementById('quick-actions'); if(qa) qa.classList.add('hidden');
-    const pMenu = document.getElementById('profile-menu'); if(pMenu) pMenu.classList.add('hidden');
+  // keyboard: Esc closes
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape') closeAll();
   });
 
   // account details toggle
@@ -71,10 +70,20 @@ document.addEventListener('DOMContentLoaded',()=>{
     })
   });
 
+  // tabs inside dropdown (visual only)
+  document.querySelectorAll('.dropdown-top .tab').forEach(tab=>{
+    tab.addEventListener('click', ()=> {
+      document.querySelectorAll('.dropdown-top .tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      // here you can switch dropdown-bottom content if needed
+    });
+  });
+
   // simulated actions
   const refresh = document.getElementById('refresh');
   if(refresh) refresh.addEventListener('click',()=>{ alert('Actualisation simulée — données factices.'); });
 
   const exp = document.getElementById('export');
   if(exp) exp.addEventListener('click',()=>{ alert('Export simulé — fonctionnalité pédagogique.'); });
+
 });

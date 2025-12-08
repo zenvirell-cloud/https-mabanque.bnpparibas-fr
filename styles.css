@@ -4,6 +4,7 @@
   --accent:#28a745;
   --accent-100: rgba(40,167,69,0.08);
   --text-muted:#556;
+  --dropdown-z: 60;
 }
 *{box-sizing:border-box}
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; background:var(--bg); color:#111; margin:0}
@@ -23,9 +24,15 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
 .nav-link{color:#0f1724;text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600}
 .nav-link:hover{background:var(--accent-100);color:var(--accent)}
 .has-dropdown, .has-sub{position:relative}
-.dropdown, .sub{position:absolute;top:40px;left:0;background:#fff;border:1px solid #e6e9ef;padding:8px;border-radius:8px;display:none;min-width:180px;box-shadow:0 6px 18px rgba(16,24,40,0.06)}
-.dropdown li, .sub li{padding:6px 8px}
-.dropdown a, .sub a{color:#0f1724;text-decoration:none}
+.dropdown, .sub{position:absolute;top:48px;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #e6e9ef;padding:10px;border-radius:10px;display:none;min-width:260px;box-shadow:0 12px 28px rgba(16,24,40,0.08);z-index:var(--dropdown-z)}
+.dropdown.wide{min-width:420px;max-width:560px}
+/* top area (tabs) */
+.dropdown-top{display:flex;gap:8px;padding-bottom:10px;border-bottom:1px solid #f0f4f2}
+.dropdown-top .tab{background:transparent;border:1px solid #eef6ee;padding:8px 12px;border-radius:8px;cursor:pointer}
+.dropdown-bottom{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px}
+.dropdown-bottom .col a{display:block;padding:8px;border-radius:6px;color:#0f1724;text-decoration:none}
+.sub{left:0;transform:none;top:40px}
+/* show when parent has .open */
 .has-dropdown.open .dropdown, .has-sub.open .sub{display:block}
 
 /* header actions */
@@ -35,14 +42,18 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
 .notif-count{position:absolute;top:-6px;right:-6px;background:#dc3545;color:#fff;border-radius:12px;padding:2px 6px;font-size:12px}
 .profile{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
 .profile-menu{position:absolute;right:16px;top:68px;background:#fff;border:1px solid #e6e9ef;padding:8px;border-radius:8px;display:flex;flex-direction:column;gap:6px;min-width:160px}
-.profile-menu a{padding:8px;color:#0f1724;text-decoration:none}
+.profile-menu a{Padding:8px;color:#0f1724;text-decoration:none}
 
 /* quick actions */
-.quick-actions{position:absolute;right:140px;top:52px;background:#fff;border:1px solid #e6e9ef;padding:8px;border-radius:8px;display:flex;flex-direction:column;gap:6px}
+.quick-actions{position:absolute;right:140px;top:52px;background:#fff;border:1px solid #e6e9ef;padding:8px;border-radius:8px;display:flex;flex-direction:column;gap:6px;z-index:50}
 .quick-actions .qa{background:transparent;border:none;padding:8px;text-align:left;cursor:pointer;color:var(--accent)}
 
+/* bottom nav */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;background:#f3f3f3;border-top:1px solid #e6e6e6;display:flex;justify-content:space-around;padding:10px 0;z-index:55}
+.bottom-nav .bn-item{color:#222;text-decoration:none;padding:6px 10px;border-radius:8px}
+
 /* main */
-.accounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:20px}
+.accounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:20px;margin-bottom:80px}
 .account-card{background:var(--card);border:1px solid #eef6ee;padding:20px;border-radius:10px;box-shadow:0 6px 20px rgba(16,24,40,0.04)}
 .account-card h2{margin:0 0 8px;font-size:18px}
 .balance{font-weight:800;font-size:20px;margin-bottom:14px}
@@ -58,7 +69,9 @@ button:active{transform:translateY(1px)}
 @media (max-width:900px){
   .main-nav{display:none}
   #site-search{width:100%}
-  .menu-toggle{display:block;margin-left:auto}
   .profile-menu{right:12px;top:62px}
   .quick-actions{right:12px}
+  .dropdown, .sub{left:8px;transform:none;top:64px;right:8px}
+  .dropdown.wide{min-width:unset;width:calc(100% - 32px)}
+  .dropdown-bottom{grid-template-columns:1fr}
 }
